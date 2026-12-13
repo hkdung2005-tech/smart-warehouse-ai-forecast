@@ -169,22 +169,8 @@ async def create_job(body: JobCreateRequest, request: Request):
         content_type="application/json",
         delivery_mode=aio_pika.DeliveryMode.PERSISTENT,
     )
-    try:
-        async with request.app.state.rmq_connection.channel(
-            publisher_confirms=True
-        ) as channel:
-            await channel.default_exchange.publish(
-                message,
-                routing_key=MAIN_QUEUE,
-                mandatory=True,
-            )
-    except (
-        aio_pika.exceptions.AMQPException,
-        aio_pika.exceptions.ChannelInvalidStateError,
-        OSError,
-        asyncio.TimeoutError,
-    ):
-        logger.exception("Could not publish job %s to RabbitMQ", job_id)
+
+    async def record_publish_failure() -> None:
         try:
             async with db_pool.acquire() as conn:
                 async with conn.transaction():
@@ -211,6 +197,31 @@ async def create_job(body: JobCreateRequest, request: Request):
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail="Service unavailable",
         )
+
+    try:
+        async with request.app.state.rmq_connection.channel(
+            publisher_confirms=True
+        ) as channel:
+            await channel.default_exchange.publish(
+                message,
+                routing_key=MAIN_QUEUE,
+                mandatory=True,
+            )
+    except (
+        aio_pika.exceptions.AMQPException,
+        aio_pika.exceptions.ChannelInvalidStateError,
+        OSError,
+        asyncio.TimeoutError,
+    ):
+        logger.exception("Could not publish job %s to RabbitMQ", job_id)
+        await record_publish_failure()
+    except RuntimeError as exc:
+        # aio-pika raises this exact RuntimeError when RabbitMQ is down before
+        # a channel can be created. Let unrelated RuntimeErrors surface normally.
+        if str(exc) != "Connection was not opened":
+            raise
+        logger.exception("Could not open RabbitMQ channel for job %s", job_id)
+        await record_publish_failure()
 
     try:
         async with db_pool.acquire() as conn:
