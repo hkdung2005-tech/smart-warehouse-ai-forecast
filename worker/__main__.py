@@ -64,9 +64,17 @@ def _handle(channel, method, properties, body):
             channel.basic_nack(method.delivery_tag, requeue=True)
             time.sleep(1)
             return
-        if current_status in ("completed", "failed"):
+        if current_status == "completed":
             channel.basic_ack(method.delivery_tag)
             return
+        if current_status == "failed":
+            if not database.can_redrive_from_dlq(job_id):
+                channel.basic_ack(method.delivery_tag)
+                return
+            # A manual DLQ redrive starts a fresh retry budget. The latest
+            # moved_to_dlq log event distinguishes this from ordinary duplicates
+            # and permanently failed jobs.
+            retries = 0
         database.update_job(job_id, "processing", retry_count=retries, event="processing")
         _rate_limit()
         result = generate(payload)

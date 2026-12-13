@@ -18,6 +18,28 @@ def get_status(job_id: str):
         return row[0] if row else None
 
 
+def can_redrive_from_dlq(job_id: str) -> bool:
+    """Return whether the failed job's latest event proves it was sent to the DLQ."""
+    with connection() as conn, conn.cursor() as cur:
+        cur.execute(
+            """
+            SELECT j.status = 'failed'
+                   AND (
+                       SELECT l.event
+                       FROM job_logs AS l
+                       WHERE l.job_id = j.job_id
+                       ORDER BY l.log_id DESC
+                       LIMIT 1
+                   ) = 'moved_to_dlq'
+            FROM jobs AS j
+            WHERE j.job_id = %s
+            """,
+            (job_id,),
+        )
+        row = cur.fetchone()
+        return bool(row and row[0])
+
+
 def update_job(job_id: str, status: str, *, result=None, error=None, retry_count=None, event: str):
     with connection() as conn, conn.cursor() as cur:
         assignments = ["status = %s", "updated_at = CURRENT_TIMESTAMP"]
