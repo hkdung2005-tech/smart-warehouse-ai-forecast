@@ -215,12 +215,10 @@ async def create_job(body: JobCreateRequest, request: Request):
     ):
         logger.exception("Could not publish job %s to RabbitMQ", job_id)
         await record_publish_failure()
-    except RuntimeError as exc:
-        # aio-pika raises this exact RuntimeError when RabbitMQ is down before
-        # a channel can be created. Let unrelated RuntimeErrors surface normally.
-        if str(exc) != "Connection was not opened":
-            raise
-        logger.exception("Could not open RabbitMQ channel for job %s", job_id)
+    except RuntimeError:
+        # RabbitMQ may raise RuntimeError at channel/context creation as well
+        # as while publishing when the connection is unavailable.
+        logger.exception("Could not open or use RabbitMQ channel for job %s", job_id)
         await record_publish_failure()
 
     try:
