@@ -1,0 +1,97 @@
+.app-shell {
+  min-height: 100vh;
+}
+
+.app-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  background: #ffffff;
+  border-bottom: 1px solid #d1d5db;
+}
+
+.app-nav a {
+  color: #374151;
+  text-decoration: none;
+}
+
+.app-nav a.active {
+  color: #2563eb;
+  font-weight: 700;
+}
+
+.app-nav button {
+  margin-left: auto;
+}
+
+.app-content {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.auth-page {
+  display: grid;
+  place-items: center;
+  min-height: calc(100vh - 48px);
+}
+
+.auth-card,
+section {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 24px;
+}
+
+.auth-card {
+  width: min(420px, 100%);
+}
+
+.auth-card form,
+.auth-card label,
+section label {
+  display: grid;
+  gap: 8px;
+}
+
+.auth-card form {
+  gap: 12px;
+}
+
+input,
+button {
+  padding: 8px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+}
+
+button {
+  cursor: pointer;
+  background: #ffffff;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.form-error,
+[role='alert'] {
+  color: #b91c1c;
+}
+
+table {
+  width: 100%;
+  margin-top: 16px;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 8px;
+  border: 1px solid #d1d5db;
+  text-align: left;
+}
