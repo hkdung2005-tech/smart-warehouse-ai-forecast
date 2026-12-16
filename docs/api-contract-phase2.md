@@ -1,6 +1,6 @@
-# API Contract - Giai đoạn 2 (cuối kỳ)
+# API Contract - Giai đoạn 2
 
-Ticket: SCRUM-42.
+Ticket: SCRUM-42. 
 
 Base URL (chạy local): `http://localhost:8000`
 Định dạng: JSON, UTF-8, trừ `POST /sales/upload` (multipart/form-data).
@@ -130,7 +130,7 @@ Request: `multipart/form-data`, trường `file` là `.csv`. Header bắt buộc
 | SKU không tồn tại | 404 |
 | RabbitMQ không khả dụng | 503 |
 
-`GET` thành công 200: `{"job_id","status","result":{"sku","forecast_qty","suggested_qty"},"error_message"}`. `status` theo `api-contract.md` mục 2. `job_id` không có: 404.
+`GET` thành công 200: `{"job_id","status","result":{"sku","forecast_qty","suggested_qty","explanation"},"error_message"}`. `explanation` là câu diễn giải do Gemini viết, có thể `null`; hai con số do hàm tính toán, không do Gemini. `status` theo `api-contract.md` mục 2. `job_id` không có: 404.
 
 ### 3.9 `POST /purchase-orders`
 Request: `{"sku": "SKU-001", "quantity": 80}` (`quantity` số nguyên > 0; giao diện điền sẵn từ `suggested_qty`).
@@ -168,6 +168,10 @@ Request: `{"sku": "SKU-001", "quantity": 80}` (`quantity` số nguyên > 0; giao
 ## 4. Cần ghi audit log
 Thêm, sửa, xóa sản phẩm; phiếu nhập, phiếu xuất; tạo, duyệt, từ chối, nhận đơn nhập; đăng nhập bị khóa.
 
+## 5. Các điểm đã chốt
+1. **Phân trang:** không phân trang `GET /products` ở bản này (dữ liệu demo vài trăm sản phẩm), trả toàn bộ danh sách. Nếu cần thì làm ở project tháng 1.
+2. **Token:** JWT, hết hạn sau 8 giờ. Token hết hạn hoặc sai chữ ký trả 401.
+3. **Cấu hình trong `.env`** (có giá trị mặc định, ghi vào `.env.example`):
 
 | Biến | Mặc định | Dùng cho |
 |---|---|---|
@@ -177,3 +181,4 @@ Thêm, sửa, xóa sản phẩm; phiếu nhập, phiếu xuất; tạo, duyệt,
 | `LOGIN_LOCK_MINUTES` | 15 | Thời gian khóa |
 | `JWT_EXPIRE_HOURS` | 8 | Thời hạn token |
 
+Lý do đưa vào cấu hình: khi test có thể đặt giá trị nhỏ (ví dụ khóa 1 phút) để không phải chờ 15 phút. Test chính thức vẫn chạy với giá trị mặc định ở bảng trên.
