@@ -74,3 +74,31 @@ CREATE TABLE IF NOT EXISTS stock_movements (
     note          TEXT,
     created_at    TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+-- ─────────────────────────────────────────────
+-- Bảng sales_data (SCRUM-48/50: dữ liệu bán hàng & dự báo)
+-- ─────────────────────────────────────────────
+CREATE TABLE IF NOT EXISTS sales_data (
+    id         BIGSERIAL   PRIMARY KEY,
+    sku        VARCHAR(30) NOT NULL REFERENCES products (sku) ON DELETE CASCADE,
+    sale_date  DATE        NOT NULL,
+    quantity   INTEGER     NOT NULL CHECK (quantity >= 0),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+-- ─────────────────────────────────────────────
+-- Bảng purchase_orders (SCRUM-52: đơn nhập hàng)
+-- Trạng thái: CHO_DUYET -> DA_DUYET -> DA_NHAP | CHO_DUYET -> TU_CHOI
+-- ─────────────────────────────────────────────
+CREATE TABLE IF NOT EXISTS purchase_orders (
+    id          BIGSERIAL   PRIMARY KEY,
+    sku         VARCHAR(30) NOT NULL REFERENCES products (sku) ON DELETE RESTRICT,
+    quantity    INTEGER     NOT NULL CHECK (quantity > 0),
+    unit_price  BIGINT      NOT NULL CHECK (unit_price > 0),
+    total_value BIGINT      NOT NULL CHECK (total_value > 0),
+    status      VARCHAR(20) NOT NULL CHECK (status IN ('CHO_DUYET', 'DA_DUYET', 'TU_CHOI', 'DA_NHAP')),
+    created_by  VARCHAR(50) NOT NULL REFERENCES users (username),
+    approved_by VARCHAR(50) REFERENCES users (username),
+    created_at  TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at  TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
