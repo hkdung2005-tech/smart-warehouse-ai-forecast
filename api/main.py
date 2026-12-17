@@ -15,6 +15,7 @@ from datetime import datetime, timezone
 import asyncpg
 import aio_pika
 from fastapi import FastAPI, HTTPException, Request, status
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, field_validator
 
 # ─────────────────────────────────────────────
@@ -278,3 +279,27 @@ async def get_job(job_id: uuid.UUID, request: Request):
         "created_at": _format_timestamp(row["created_at"]),
         "updated_at": _format_timestamp(row["updated_at"]),
     }
+
+
+# ─────────────────────────────────────────────
+# CORS & Phase 2 Routers
+# ─────────────────────────────────────────────
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+try:
+    from api.routers import alerts, audit, auth, orders, products, stock
+except ImportError:  # running with /app as working directory
+    from routers import alerts, audit, auth, orders, products, stock
+
+app.include_router(auth.router)
+app.include_router(products.router)
+app.include_router(stock.router)
+app.include_router(orders.router)
+app.include_router(alerts.router)
+app.include_router(audit.router)
