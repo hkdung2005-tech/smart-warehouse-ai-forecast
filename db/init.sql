@@ -33,3 +33,17 @@ CREATE TABLE IF NOT EXISTS job_logs (
     -- Worker ghi: processing | completed | retry_scheduled | moved_to_dlq | failed
     created_at TIMESTAMP  NOT NULL DEFAULT NOW()
 );
+
+-- ─────────────────────────────────────────────
+-- Bảng users (SCRUM-45: xác thực & phân quyền)
+-- ─────────────────────────────────────────────
+CREATE TABLE IF NOT EXISTS users (
+    user_id         BIGSERIAL    PRIMARY KEY,
+    username        VARCHAR(50)  NOT NULL UNIQUE,
+    password_hash   VARCHAR(255) NOT NULL,
+    role            VARCHAR(20)  NOT NULL CHECK (role IN ('QUAN_LY', 'NHAN_VIEN')),
+    failed_attempts INTEGER      NOT NULL DEFAULT 0 CHECK (failed_attempts >= 0),
+    locked_until    TIMESTAMPTZ,
+    created_at      TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+    updated_at      TIMESTAMPTZ  NOT NULL DEFAULT NOW()
+);
