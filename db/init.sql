@@ -102,3 +102,21 @@ CREATE TABLE IF NOT EXISTS purchase_orders (
     created_at  TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at  TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+-- ─────────────────────────────────────────────
+-- Bảng audit_logs (SCRUM-54: nhật ký thao tác, chỉ thêm mới)
+-- ─────────────────────────────────────────────
+CREATE TABLE IF NOT EXISTS audit_logs (
+    id         BIGSERIAL    PRIMARY KEY,
+    username   VARCHAR(50)  NOT NULL,
+    action     VARCHAR(100) NOT NULL,
+    target     VARCHAR(100) NOT NULL,
+    detail     TEXT,
+    created_at TIMESTAMPTZ  NOT NULL DEFAULT NOW()
+);
+
+-- Indexes phục vụ truy vấn nhanh
+CREATE INDEX IF NOT EXISTS idx_stock_movements_sku ON stock_movements (sku);
+CREATE INDEX IF NOT EXISTS idx_sales_data_sku_date ON sales_data (sku, sale_date DESC);
+CREATE INDEX IF NOT EXISTS idx_purchase_orders_status ON purchase_orders (status);
+CREATE INDEX IF NOT EXISTS idx_audit_logs_created_at ON audit_logs (created_at DESC, id DESC);
