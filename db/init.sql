@@ -47,3 +47,30 @@ CREATE TABLE IF NOT EXISTS users (
     created_at      TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
     updated_at      TIMESTAMPTZ  NOT NULL DEFAULT NOW()
 );
+
+-- ─────────────────────────────────────────────
+-- Bảng products (SCRUM-46: quản lý sản phẩm)
+-- ─────────────────────────────────────────────
+CREATE TABLE IF NOT EXISTS products (
+    sku        VARCHAR(30)  PRIMARY KEY,
+    name       VARCHAR(100) NOT NULL,
+    stock      INTEGER      NOT NULL DEFAULT 0 CHECK (stock >= 0),
+    min_stock  INTEGER      NOT NULL DEFAULT 0 CHECK (min_stock >= 0),
+    unit_price BIGINT       NOT NULL CHECK (unit_price > 0),
+    created_at TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ  NOT NULL DEFAULT NOW()
+);
+
+-- ─────────────────────────────────────────────
+-- Bảng stock_movements (SCRUM-47: nhập/xuất kho)
+-- ON DELETE RESTRICT để chặn xóa sản phẩm đã có phiếu (409)
+-- ─────────────────────────────────────────────
+CREATE TABLE IF NOT EXISTS stock_movements (
+    movement_id   BIGSERIAL   PRIMARY KEY,
+    sku           VARCHAR(30) NOT NULL REFERENCES products (sku) ON DELETE RESTRICT,
+    movement_type VARCHAR(10) NOT NULL CHECK (movement_type IN ('IN', 'OUT')),
+    quantity      INTEGER     NOT NULL CHECK (quantity > 0),
+    created_by    VARCHAR(50) NOT NULL REFERENCES users (username),
+    note          TEXT,
+    created_at    TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
