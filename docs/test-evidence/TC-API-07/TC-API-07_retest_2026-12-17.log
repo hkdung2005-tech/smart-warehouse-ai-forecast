@@ -1,0 +1,38 @@
+$ git rev-parse --short HEAD
+3b48665
+
+$ python -c "import requests; r=requests.post('http://localhost:8000/jobs', json={'payload':'id=tc-api-07-retest-20261217 Du bao ton kho'}); print('HTTP:', r.status_code, r.text)"
+HTTP: 503 {"detail":"Service unavailable"}
+
+$ docker compose exec -T postgres psql -U warehouse -d warehouse_db -c "SELECT job_id, status, error_message, created_at FROM jobs ORDER BY created_at DESC LIMIT 1;"
+job_id                | status |      error_message      |          created_at           
+--------------------------------------+--------+-------------------------+-------------------------------
+ 8cb75f91-08cc-4b76-bd6a-3779e1774145 | failed | Publish to queue failed | 2026-12-17 13:37:57.420805+00
+(1 row)
+
+$ docker compose exec -T postgres psql -U warehouse -d warehouse_db -c "SELECT log_id, job_id, event, created_at FROM job_logs ORDER BY log_id DESC LIMIT 5;"
+log_id |                job_id                |     event      |          created_at           
+--------+--------------------------------------+----------------+-------------------------------
+  86996 | 8cb75f91-08cc-4b76-bd6a-3779e1774145 | publish_failed | 2026-12-17 13:37:57.429634+00
+  86995 | 8cb75f91-08cc-4b76-bd6a-3779e1774145 | created        | 2026-12-17 13:37:57.420805+00
+(2 rows)
+
+$ docker compose logs --since 2026-12-17T13:37:50Z --until 2026-12-17T13:38:05Z api
+warehouse_api  | 2026-12-17 13:37:55,727 [ERROR] aiormq.connection: error when creating transport: <AMQPConnectionError: (-5, 'No address associated with hostname')>
+warehouse_api  | 2026-12-17 13:37:55,727 [INFO] aio_pika.robust_connection: Connection to amqp://guest:******@rabbitmq:5672/ closed. Reconnecting after 5 seconds.
+warehouse_api  | 2026-12-17 13:37:55,727 [WARNING] aio_pika.robust_connection: Connection attempt to "amqp://guest:******@rabbitmq:5672/" failed: [Errno -5] No address associated with hostname. Reconnecting after 5 seconds.
+warehouse_api  | 2026-12-17 13:37:57,428 [ERROR] warehouse.api: Could not open or use RabbitMQ channel for job 8cb75f91-08cc-4b76-bd6a-3779e1774145
+warehouse_api  | Traceback (most recent call last):
+warehouse_api  |   File "/app/main.py", line 202, in create_job
+warehouse_api  |     async with request.app.state.rmq_connection.channel(
+warehouse_api  |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+warehouse_api  |   File "/usr/local/lib/python3.12/site-packages/aio_pika/robust_connection.py", line 289, in channel
+warehouse_api  |     channel: AbstractRobustChannel = super().channel(
+warehouse_api  |                                      ^^^^^^^^^^^^^^^^
+warehouse_api  |   File "/usr/local/lib/python3.12/site-packages/aio_pika/connection.py", line 241, in channel
+warehouse_api  |     raise RuntimeError("Connection was not opened")
+warehouse_api  | RuntimeError: Connection was not opened
+warehouse_api  | INFO:     172.18.0.1:55626 - "POST /jobs HTTP/1.1" 503 Service Unavailable
+warehouse_api  | 2026-12-17 13:38:04,729 [ERROR] aiormq.connection: error when creating transport: <AMQPConnectionError: (-5, 'No address associated with hostname')>
+warehouse_api  | 2026-12-17 13:38:04,729 [INFO] aio_pika.robust_connection: Connection to amqp://guest:******@rabbitmq:5672/ closed. Reconnecting after 5 seconds.
+warehouse_api  | 2026-12-17 13:38:04,729 [WARNING] aio_pika.robust_connection: Connection attempt to "amqp://guest:******@rabbitmq:5672/" failed: [Errno -5] No address associated with hostname. Reconnecting after 5 seconds.

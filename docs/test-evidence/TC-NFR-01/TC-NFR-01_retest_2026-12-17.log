@@ -1,0 +1,48 @@
+$ git rev-parse --short HEAD
+3b48665
+
+[report_1x_stats.csv]
+Type,Name,Request Count,Failure Count,Median Response Time,Average Response Time,Min Response Time,Max Response Time,Average Content Size,Requests/s,Failures/s,50%,66%,75%,80%,90%,95%,98%,99%,99.9%,99.99%,100%
+
+POST,POST /jobs,482,0,55,54.50512074688574,12.342400000079579,103.55170000002545,111.0,8.258732070443745,0.0,55,55,56,56,57,59,60,62,100,100,100
+
+,Aggregated,482,0,55,54.50512074688574,12.342400000079579,103.55170000002545,111.0,8.258732070443745,0.0,55,55,56,56,57,59,60,62,100,100,100
+
+
+[report_1x_failures.csv]
+Method,Name,Error,Occurrences,First Seen,Last Seen
+
+
+[report_10x_stats.csv]
+Type,Name,Request Count,Failure Count,Median Response Time,Average Response Time,Min Response Time,Max Response Time,Average Content Size,Requests/s,Failures/s,50%,66%,75%,80%,90%,95%,98%,99%,99.9%,99.99%,100%
+
+POST,POST /jobs,4732,0,55,55.148386580725685,9.70669999992424,86.8644999998196,111.0,79.88594622039864,0.0,55,56,57,58,60,61,63,65,84,87,87
+
+,Aggregated,4732,0,55,55.148386580725685,9.70669999992424,86.8644999998196,111.0,79.88594622039864,0.0,55,56,57,58,60,61,63,65,84,87,87
+
+
+[report_10x_failures.csv]
+Method,Name,Error,Occurrences,First Seen,Last Seen
+
+
+$ docker compose exec -T rabbitmq rabbitmqctl list_queues name messages messages_ready messages_unacknowledged
+Timeout: 60.0 seconds ...
+Listing queues for vhost / ...
+name	messages	messages_ready	messages_unacknowledged
+jobs.retry.1s	0	0	0
+jobs.retry.4s	0	0	0
+jobs	0	0	0
+jobs.retry.2s	0	0	0
+jobs.dlq	0	0	0
+
+$ docker compose exec -T postgres psql -U warehouse -d warehouse_db -c "SELECT status, COUNT(*) FROM jobs GROUP BY status ORDER BY status;"
+status   | count 
+-----------+-------
+ completed |  4756
+(1 row)
+
+$ GET /admin/stats
+{"total_requests": 4756, "distinct_payloads": 4756, "max_calls_per_payload": 1, "global_mode": "success"}
+
+$ API log errors/warnings since 13:03:20Z (count=0)
+(none)
