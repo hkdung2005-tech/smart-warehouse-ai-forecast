@@ -1,6 +1,6 @@
 # Ma trận truy vết yêu cầu - test case (RTM) - Giai đoạn 2
 
-- **Mã ticket:** SCRUM-44. 
+- **Mã ticket:** SCRUM-44. **Người soạn:** Dung. **Ngày:** 17/12/2026. **Phiên bản:** 1.0
 - Nguồn yêu cầu: `user-stories-phase2.md` (FR-09 đến FR-19, NFR-06, NFR-07) và `SRS.md` (FR-01 đến FR-08, NFR-01 đến NFR-05).
 - Chi tiết test case: `test-cases-phase2.md` (giai đoạn 2) và `test-cases.md` (giữa kỳ).
 - Quy trình RTM: khởi tạo từ yêu cầu (giai đoạn 1), nối mã TC (giai đoạn 3, đã làm ở bản này), cập nhật Pass/Fail sau mỗi đợt chạy (giai đoạn 5).
@@ -25,19 +25,19 @@
 
 ## 2. Yêu cầu giai đoạn 1 (hồi quy)
 
-Test case giữa kỳ (26 TC, chi tiết trong `test-cases.md`). Kết quả giữa kỳ theo phiếu SCRUM-27 (v1.2). Ba lỗi đã được sửa và merge ngày 14/12/2026; **kết quả chạy lại cần ghi cùng bằng chứng (SCRUM-61)**.
+Test case giữa kỳ (26 TC, chi tiết trong `test-cases.md`). Kết quả giữa kỳ theo phiếu SCRUM-27 (v1.2). Ba lỗi đã được sửa và merge ngày 14/12/2026; **đã chạy lại ngày 17/12/2026 (SCRUM-61, Đoàn), cả 3 Pass, bằng chứng trong `docs/test-evidence/`**.
 
 | Yêu cầu | Nội dung | Test case | Kết quả |
 |---|---|---|---|
-| FR-01 | Gửi yêu cầu, trả `job_id` | TC-API-01, 02, 03, 04, 05, 07 | Pass giữa kỳ; TC-API-07 (SCRUM-34) đã sửa, chờ ghi kết quả chạy lại |
+| FR-01 | Gửi yêu cầu, trả `job_id` | TC-API-01, 02, 03, 04, 05, 07 | Pass giữa kỳ; TC-API-07 Fail giữa kỳ (SCRUM-34), chạy lại 17/12: **Pass** |
 | FR-02 | Tra cứu trạng thái job | TC-GET-01, 02, 03, 04 | Pass giữa kỳ |
 | FR-03 | Đưa vào RabbitMQ, Worker xử lý | TC-WRK-01, 02, 04, TC-INF-02 | Pass giữa kỳ |
 | FR-04 | Rate-limit, request chờ trong queue | TC-RL-01, 02 | Pass giữa kỳ |
 | FR-05 | Retry 3 lần, backoff 1s/2s/4s | TC-RTY-01, 02, 03, TC-DLQ-02 | Pass giữa kỳ |
 | FR-06 | Chuyển message lỗi vào DLQ | TC-DLQ-01, TC-WRK-03 | Pass giữa kỳ |
-| FR-07 | Đưa message từ DLQ về queue chính | TC-DLQ-03 | Fail giữa kỳ (SCRUM-36); đã sửa, chờ ghi kết quả chạy lại |
+| FR-07 | Đưa message từ DLQ về queue chính | TC-DLQ-03 | Fail giữa kỳ (SCRUM-36); chạy lại 17/12: **Pass** |
 | FR-08 | Lưu trạng thái, kết quả vào PostgreSQL | TC-API-05, TC-WRK-01, 02 | Pass giữa kỳ |
-| NFR-01 | Chịu tải gấp 10 lần | TC-NFR-01 (Locust); TC-PRF-02, 03 (k6) | TC-NFR-01 Fail giữa kỳ (SCRUM-35); đã sửa, chờ chạy lại |
+| NFR-01 | Chịu tải gấp 10 lần | TC-NFR-01 (Locust); TC-PRF-02, 03 (k6) | TC-NFR-01 Fail giữa kỳ (SCRUM-35); chạy lại 17/12: **Pass** |
 | NFR-02 | API trả `job_id` dưới 1 giây | TC-API-01; TC-PRF-01, 02 | Pass giữa kỳ; k6 chưa chạy |
 | NFR-03 | Không mất message | TC-RL-02, TC-NFR-01, TC-API-07; TC-PRF-03 | Kiểm thử một phần; rủi ro R-01 chưa kiểm thử |
 | NFR-04 | Chạy bằng một lệnh `docker compose up` | TC-INF-01, 02, TC-API-06 | Pass giữa kỳ |
