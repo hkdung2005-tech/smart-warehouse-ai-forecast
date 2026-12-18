@@ -25,13 +25,16 @@ function App() {
         <nav className="app-nav" data-testid="app-nav">
           <NavLink data-testid="nav-products" to="/products">San pham</NavLink>
           <NavLink data-testid="nav-stock" to="/stock">Kho</NavLink>
+          <NavLink data-testid="nav-orders" to="/orders">Don nhap</NavLink>
           {role === 'QUAN_LY' && (
             <>
-              <NavLink data-testid="nav-orders" to="/orders">Don nhap</NavLink>
               <NavLink data-testid="nav-forecast" to="/forecast">Du bao</NavLink>
               <NavLink data-testid="nav-alerts" to="/alerts">Canh bao</NavLink>
               <NavLink data-testid="nav-audit" to="/audit">Audit log</NavLink>
             </>
+          )}
+          {role === 'NHAN_VIEN' && (
+            <NavLink data-testid="nav-alerts" to="/alerts">Canh bao</NavLink>
           )}
           <button data-testid="logout-button" type="button" onClick={logout}>
             Dang xuat
@@ -45,7 +48,7 @@ function App() {
           <Route path="/stock" element={token ? <Stock /> : <Navigate to="/login" replace />} />
           <Route
             path="/orders"
-            element={token && role === 'QUAN_LY' ? <Orders /> : <Navigate to="/products" replace />}
+            element={token ? <Orders /> : <Navigate to="/login" replace />}
           />
           <Route
             path="/forecast"

@@ -1,5 +1,14 @@
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000'
 
+export class ApiError extends Error {
+  constructor(status, detail) {
+    super(detail)
+    this.name = 'ApiError'
+    this.status = status
+    this.detail = detail
+  }
+}
+
 async function request(path, options = {}) {
   const response = await fetch(`${API_BASE_URL}${path}`, {
     ...options,
@@ -10,10 +19,20 @@ async function request(path, options = {}) {
   })
 
   const text = await response.text()
-  const data = text ? JSON.parse(text) : null
+  let data = null
+  if (text) {
+    try {
+      data = JSON.parse(text)
+    } catch {
+      throw new Error('API returned an invalid JSON response')
+    }
+  }
 
   if (!response.ok) {
-    throw { status: response.status, data }
+    throw new ApiError(
+      response.status,
+      data?.detail || `Request failed with status ${response.status}`,
+    )
   }
 
   return data
@@ -30,15 +49,24 @@ export async function login(username, password) {
       return { token: 'mock-jwt-token', role: 'NHAN_VIEN' }
     }
     if (username === 'locktest') {
-      throw { status: 423, data: { detail: 'Account locked' } }
+      throw new ApiError(423, 'Account locked')
     }
-    throw { status: 401, data: { detail: 'Invalid credentials' } }
+    throw new ApiError(401, 'Invalid credentials')
   }
 
-  return request('/auth/login', {
+  const result = await request('/auth/login', {
     method: 'POST',
     body: JSON.stringify({ username, password }),
   })
+
+  if (
+    typeof result?.token !== 'string' ||
+    !['QUAN_LY', 'NHAN_VIEN'].includes(result.role)
+  ) {
+    throw new Error('API returned an invalid login response')
+  }
+
+  return result
 }
 
 export async function getProducts(query = '') {
@@ -66,10 +94,10 @@ export async function stockMovement(type, sku, quantity) {
   const useMock = import.meta.env.VITE_USE_MOCK_API !== 'false'
   if (useMock) {
     if (quantity <= 0) {
-      throw { status: 422, data: { detail: 'Quantity must be greater than 0' } }
+      throw new ApiError(422, 'Quantity must be greater than 0')
     }
     if (type === 'out' && quantity > 10) {
-      throw { status: 409, data: { detail: 'Insufficient stock' } }
+      throw new ApiError(409, 'Insufficient stock')
     }
     return { sku, stock: type === 'in' ? 10 + quantity : 10 - quantity }
   }
