@@ -59,3 +59,37 @@ def update_job(job_id: str, status: str, *, result=None, error=None, retry_count
             raise LookupError(f"job {job_id} does not exist")
         cur.execute("INSERT INTO job_logs (job_id, event, created_at) VALUES (%s, %s, CURRENT_TIMESTAMP)", (job_id, event))
 
+
+def get_product_stock_info(sku: str) -> dict | None:
+    """Return stock and min_stock for a product SKU, or None if not found."""
+    with connection() as conn, conn.cursor() as cur:
+        cur.execute(
+            "SELECT sku, name, stock, min_stock FROM products WHERE sku = %s",
+            (sku,),
+        )
+        row = cur.fetchone()
+        if row is None:
+            return None
+        return {
+            "sku": row[0],
+            "name": row[1],
+            "stock": row[2],
+            "min_stock": row[3],
+        }
+
+
+def get_weekly_sales(sku: str) -> list[int]:
+    """Return weekly total sales quantities ordered from oldest week to most recent."""
+    with connection() as conn, conn.cursor() as cur:
+        cur.execute(
+            """
+            SELECT COALESCE(SUM(quantity), 0)::INTEGER AS weekly_qty
+            FROM sales_data
+            WHERE sku = %s
+            GROUP BY DATE_TRUNC('week', sale_date)
+            ORDER BY DATE_TRUNC('week', sale_date) ASC
+            """,
+            (sku,),
+        )
+        return [row[0] for row in cur.fetchall()]
+
