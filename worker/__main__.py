@@ -8,6 +8,7 @@ import pika
 
 from worker import database
 from worker.config import MAX_RETRIES, MAIN_QUEUE, PREFETCH_COUNT, RABBITMQ_URL, RATE_LIMIT_PER_SECOND, RETRY_DELAYS_SECONDS, DLQ
+from worker.forecast_runner import ForecastInputError, parse_forecast_sku, run_forecast_job
 from worker.gemini_client import GeminiError, generate
 from worker.queues import declare_topology
 
@@ -76,10 +77,22 @@ def _handle(channel, method, properties, body):
             # and permanently failed jobs.
             retries = 0
         database.update_job(job_id, "processing", retry_count=retries, event="processing")
-        _rate_limit()
-        result = generate(payload)
+        forecast_sku = parse_forecast_sku(payload)
+        if forecast_sku is not None:
+            result = run_forecast_job(forecast_sku, rate_limiter=_rate_limit)
+        else:
+            _rate_limit()
+            result = generate(payload)
         database.update_job(job_id, "completed", result=result, retry_count=retries, event="completed")
         channel.basic_ack(method.delivery_tag)
+    except ForecastInputError as exc:
+        log.error("Permanent forecast input error for %s: %s", job_id, exc)
+        try:
+            database.update_job(job_id, "failed", error=str(exc), retry_count=retries, event="failed")
+            channel.basic_ack(method.delivery_tag)
+        except Exception:
+            log.exception("Could not persist forecast input failure for %s", job_id)
+            channel.basic_nack(method.delivery_tag, requeue=True)
     except GeminiError as exc:
         status_code = exc.status_code
         retryable = status_code is None or status_code == 429 or status_code >= 500
@@ -145,6 +158,7 @@ def _shutdown(*_):
     _stop.set()
 
 
-signal.signal(signal.SIGINT, _shutdown)
-signal.signal(signal.SIGTERM, _shutdown)
-main()
+if __name__ == "__main__":
+    signal.signal(signal.SIGINT, _shutdown)
+    signal.signal(signal.SIGTERM, _shutdown)
+    main()
