@@ -9,11 +9,6 @@ export class ApiError extends Error {
   }
 }
 
-const mockProducts = [
-  { sku: 'SKU-001', name: 'Gạo ST25', stock: 10, min_stock: 5, unit_price: 25000 },
-  { sku: 'SKU-002', name: 'Bột mì', stock: 3, min_stock: 5, unit_price: 18000 },
-]
-
 async function request(path, options = {}) {
   const response = await fetch(`${API_BASE_URL}${path}`, {
     ...options,
@@ -77,79 +72,21 @@ export async function login(username, password) {
 export async function getProducts(query = '') {
   const useMock = import.meta.env.VITE_USE_MOCK_API !== 'false'
   if (useMock) {
+    const products = [
+      { sku: 'SKU-001', name: 'Gao ST25', stock: 10, min_stock: 5, unit_price: 25000 },
+      { sku: 'SKU-002', name: 'Bot mi', stock: 3, min_stock: 5, unit_price: 18000 },
+    ]
     const normalized = query.trim().toLowerCase()
     return normalized
-      ? mockProducts.filter((product) =>
+      ? products.filter((product) =>
           `${product.sku} ${product.name}`.toLowerCase().includes(normalized),
         )
-      : [...mockProducts]
+      : products
   }
 
   const suffix = query ? `?q=${encodeURIComponent(query)}` : ''
   return request(`/products${suffix}`, {
     headers: authHeaders(),
-  })
-}
-
-export async function createProduct(product) {
-  const useMock = import.meta.env.VITE_USE_MOCK_API !== 'false'
-  if (useMock) {
-    if (mockProducts.some((existing) => existing.sku === product.sku)) {
-      throw new ApiError(409, 'SKU already exists')
-    }
-    if (
-      !product.sku.trim() ||
-      product.sku.length > 30 ||
-      !product.name.trim() ||
-      product.name.length > 100 ||
-      !Number.isInteger(product.stock) ||
-      product.stock < 0 ||
-      !Number.isInteger(product.min_stock) ||
-      product.min_stock < 0 ||
-      !Number.isInteger(product.unit_price) ||
-      product.unit_price <= 0
-    ) {
-      throw new ApiError(422, 'Invalid product data')
-    }
-
-    const createdProduct = { ...product }
-    mockProducts.push(createdProduct)
-    return { ...createdProduct }
-  }
-
-  return request('/products', {
-    method: 'POST',
-    headers: authHeaders(),
-    body: JSON.stringify(product),
-  })
-}
-
-export async function updateProduct(sku, product) {
-  const useMock = import.meta.env.VITE_USE_MOCK_API !== 'false'
-  if (useMock) {
-    const index = mockProducts.findIndex((existing) => existing.sku === sku)
-    if (index === -1) {
-      throw new ApiError(404, 'Product not found')
-    }
-    if (
-      !product.name.trim() ||
-      product.name.length > 100 ||
-      !Number.isInteger(product.min_stock) ||
-      product.min_stock < 0 ||
-      !Number.isInteger(product.unit_price) ||
-      product.unit_price <= 0
-    ) {
-      throw new ApiError(422, 'Invalid product data')
-    }
-
-    mockProducts[index] = { ...mockProducts[index], ...product }
-    return { ...mockProducts[index] }
-  }
-
-  return request(`/products/${encodeURIComponent(sku)}`, {
-    method: 'PUT',
-    headers: authHeaders(),
-    body: JSON.stringify(product),
   })
 }
 
@@ -175,11 +112,6 @@ export async function stockMovement(type, sku, quantity) {
 export async function deleteProduct(sku) {
   const useMock = import.meta.env.VITE_USE_MOCK_API !== 'false'
   if (useMock) {
-    const index = mockProducts.findIndex((product) => product.sku === sku)
-    if (index === -1) {
-      throw new ApiError(404, 'Product not found')
-    }
-    mockProducts.splice(index, 1)
     return null
   }
 
