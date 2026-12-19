@@ -22,23 +22,47 @@ function App() {
   return (
     <div className="app-shell">
       {token && (
-        <nav className="app-nav" data-testid="app-nav">
-          <NavLink data-testid="nav-products" to="/products">San pham</NavLink>
-          <NavLink data-testid="nav-stock" to="/stock">Kho</NavLink>
-          <NavLink data-testid="nav-orders" to="/orders">Don nhap</NavLink>
-          {role === 'QUAN_LY' && (
-            <>
-              <NavLink data-testid="nav-forecast" to="/forecast">Du bao</NavLink>
-              <NavLink data-testid="nav-alerts" to="/alerts">Canh bao</NavLink>
-              <NavLink data-testid="nav-audit" to="/audit">Audit log</NavLink>
-            </>
-          )}
-          {role === 'NHAN_VIEN' && (
-            <NavLink data-testid="nav-alerts" to="/alerts">Canh bao</NavLink>
-          )}
-          <button data-testid="logout-button" type="button" onClick={logout}>
-            Dang xuat
-          </button>
+        <nav className="app-nav" data-testid="app-nav" aria-label="Điều hướng chính">
+          <div className="app-nav-inner">
+            <NavLink className="app-brand" data-testid="nav-brand" to="/products">
+              <span className="app-brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 40 40" fill="none">
+                  <path d="M5 13.5 20 5l15 8.5v13L20 35 5 26.5v-13Z" />
+                  <path d="m5.5 13.5 14.5 8 14.5-8M20 22v12" />
+                  <path d="m12 9.5 15 8.7v6.2" />
+                </svg>
+              </span>
+              <span className="app-brand-name">
+                <strong>SMART WAREHOUSE</strong>
+                <small>INVENTORY INTELLIGENCE</small>
+              </span>
+            </NavLink>
+
+            <div className="app-nav-links">
+              <NavLink data-testid="nav-products" to="/products">Sản phẩm</NavLink>
+              <NavLink data-testid="nav-stock" to="/stock">Kho</NavLink>
+              <NavLink data-testid="nav-orders" to="/orders">Đơn nhập</NavLink>
+              {role === 'QUAN_LY' && (
+                <>
+                  <NavLink data-testid="nav-forecast" to="/forecast">Dự báo</NavLink>
+                  <NavLink data-testid="nav-alerts" to="/alerts">Cảnh báo</NavLink>
+                  <NavLink data-testid="nav-audit" to="/audit">Nhật ký</NavLink>
+                </>
+              )}
+              {role === 'NHAN_VIEN' && (
+                <NavLink data-testid="nav-alerts" to="/alerts">Cảnh báo</NavLink>
+              )}
+            </div>
+
+            <div className="app-nav-actions">
+              <span className="app-role-label" data-testid="app-role-label">
+                {role === 'QUAN_LY' ? 'Quản lý' : 'Nhân viên kho'}
+              </span>
+              <button data-testid="logout-button" type="button" onClick={logout}>
+                Đăng xuất
+              </button>
+            </div>
+          </div>
         </nav>
       )}
       <main className="app-content">
