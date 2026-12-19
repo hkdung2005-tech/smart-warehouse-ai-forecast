@@ -2,9 +2,19 @@
 
 from __future__ import annotations
 
+import asyncio
+import logging
 from datetime import datetime, timezone
 
-from fastapi import APIRouter
+import asyncpg
+from fastapi import APIRouter, Depends, HTTPException, Request, status
+
+try:
+    from api.dependencies import require_roles
+except ImportError:  # running with /app as working directory
+    from dependencies import require_roles
+
+logger = logging.getLogger("warehouse.api.audit")
 
 router = APIRouter(prefix="/audit-logs", tags=["audit-logs"])
 
@@ -25,3 +35,29 @@ def _serialize_audit_log(row) -> dict:
         "target": row["target"],
         "created_at": _format_ts(row["created_at"]),
     }
+
+
+@router.get("")
+async def list_audit_logs(
+    request: Request,
+    current_user: dict = Depends(require_roles("QUAN_LY")),
+):
+    """Return audit logs newest first (QUAN_LY only)."""
+    db_pool = request.app.state.db_pool
+    try:
+        async with db_pool.acquire() as conn:
+            rows = await conn.fetch(
+                """
+                SELECT id, username, action, target, created_at
+                FROM audit_logs
+                ORDER BY created_at DESC, id DESC
+                """
+            )
+    except (asyncpg.PostgresError, OSError, asyncio.TimeoutError):
+        logger.exception("Database error retrieving audit logs")
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Service unavailable",
+        )
+
+    return [_serialize_audit_log(row) for row in rows]
