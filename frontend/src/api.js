@@ -156,13 +156,19 @@ export async function updateProduct(sku, product) {
 export async function stockMovement(type, sku, quantity) {
   const useMock = import.meta.env.VITE_USE_MOCK_API !== 'false'
   if (useMock) {
-    if (quantity <= 0) {
+    if (!Number.isInteger(quantity) || quantity <= 0) {
       throw new ApiError(422, 'Quantity must be greater than 0')
     }
-    if (type === 'out' && quantity > 10) {
+    const product = mockProducts.find((item) => item.sku === sku)
+    if (!product) {
+      throw new ApiError(404, 'Product not found')
+    }
+    if (type === 'out' && quantity > product.stock) {
       throw new ApiError(409, 'Insufficient stock')
     }
-    return { sku, stock: type === 'in' ? 10 + quantity : 10 - quantity }
+
+    product.stock += type === 'in' ? quantity : -quantity
+    return { sku: product.sku, stock: product.stock }
   }
 
   return request(`/stock/${type}`, {
