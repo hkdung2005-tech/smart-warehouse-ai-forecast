@@ -17,6 +17,10 @@ Sau khi các dịch vụ khởi động:
 
 Link deploy: https://smart-warehouse-ai-forecast.onrender.com/
 
+## Kiểm thử tự động
+
+Xem hướng dẫn chạy `pytest`, `make test` và báo cáo coverage HTML tại [`tests/README.md`](tests/README.md).
+
 ## Tài liệu
 
 Xem thư mục [`docs/`](docs/README.md) (SRS, User Stories, API Contract, Test Cases...).

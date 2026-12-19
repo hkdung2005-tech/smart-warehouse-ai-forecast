@@ -1,0 +1,31 @@
+[tool.pytest.ini_options]
+minversion = "7.0"
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra --strict-markers"
+markers = [
+    "unit: Unit tests (fast, no external Docker services required)",
+    "integration: Integration tests (PostgreSQL/RabbitMQ via Testcontainers or Docker)",
+    "e2e: End-to-end UI tests (Playwright)",
+    "slow: Tests that take longer than normal",
+]
+
+[tool.coverage.run]
+source = ["core", "api", "worker"]
+branch = true
+omit = [
+    "tests/*",
+    "*/__pycache__/*",
+]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
+exclude_lines = [
+    "pragma: no cover",
+    "if __name__ == .__main__.:",
+    "if TYPE_CHECKING:",
+]
+
+[tool.coverage.html]
+directory = "htmlcov"
