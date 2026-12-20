@@ -1,6 +1,13 @@
 .env
+.venv/
 __pycache__/
 venv/
 *.pyc
 # Locust reports
 loadtest/report_*
+# Test & coverage artifacts
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
