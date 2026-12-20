@@ -1623,3 +1623,104 @@ td {
     justify-content: space-between;
   }
 }
+
+.alert-summary {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 16px 18px;
+  border: 1px solid #f1d8ae;
+  border-radius: 10px;
+  background: #fffaf1;
+  color: #82520d;
+}
+
+.alert-summary-icon {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+  place-items: center;
+  border-radius: 50%;
+  background: #ffedc9;
+  color: #9a5d00;
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.alert-summary strong {
+  color: #684209;
+  font-size: 14px;
+}
+
+.alert-summary p {
+  margin: 4px 0 0;
+  color: #8a6a37;
+  font-size: 12px;
+}
+
+.alert-error,
+.audit-error {
+  margin: 0 0 20px;
+}
+
+.alert-table {
+  min-width: 760px;
+}
+
+.alert-stock-value {
+  color: #a35408;
+  font-weight: 700;
+}
+
+.alert-status {
+  display: inline-flex;
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #fff3e8;
+  color: #a35408;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.audit-table {
+  min-width: 760px;
+}
+
+.audit-id {
+  color: #718096;
+  font-weight: 650;
+}
+
+.audit-user {
+  color: #1e2c41;
+  font-weight: 600;
+}
+
+.audit-action {
+  display: inline-flex;
+  padding: 5px 9px;
+  border: 1px solid #e4eaf3;
+  border-radius: 5px;
+  background: #f7f9fc;
+  color: #38567d;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.audit-readonly-label {
+  padding: 6px 9px;
+  border: 1px solid #e4e9f1;
+  border-radius: 20px;
+  background: #f8fafd;
+  color: #718096;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.alerts-page .product-secondary-button:focus-visible,
+.audit-page .product-secondary-button:focus-visible {
+  outline: 3px solid rgba(40, 103, 199, 0.22);
+  outline-offset: 2px;
+}

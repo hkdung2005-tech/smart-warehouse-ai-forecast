@@ -16,7 +16,19 @@ const mockProducts = [
   { sku: 'SKU-002', name: 'Bột mì', stock: 3, min_stock: 5, unit_price: 18000 },
 ]
 const mockPurchaseOrders = []
+const mockAuditLogs = []
 let nextMockPurchaseOrderId = 1
+let nextMockAuditLogId = 1
+
+function recordMockAudit(action, target) {
+  mockAuditLogs.unshift({
+    id: nextMockAuditLogId++,
+    user: localStorage.getItem('authUsername') || 'manager1',
+    action,
+    target,
+    created_at: new Date().toISOString(),
+  })
+}
 
 async function request(path, options = {}) {
   const response = await fetch(`${API_BASE_URL}${path}`, {
@@ -118,6 +130,7 @@ export async function createProduct(product) {
 
     const createdProduct = { ...product }
     mockProducts.push(createdProduct)
+    recordMockAudit('PRODUCT_CREATE', createdProduct.sku)
     return { ...createdProduct }
   }
 
@@ -147,6 +160,7 @@ export async function updateProduct(sku, product) {
     }
 
     mockProducts[index] = { ...mockProducts[index], ...product }
+    recordMockAudit('PRODUCT_UPDATE', sku)
     return { ...mockProducts[index] }
   }
 
@@ -172,6 +186,7 @@ export async function stockMovement(type, sku, quantity) {
     }
 
     product.stock += type === 'in' ? quantity : -quantity
+    recordMockAudit(type === 'in' ? 'STOCK_IN' : 'STOCK_OUT', sku)
     return { sku: product.sku, stock: product.stock }
   }
 
@@ -189,6 +204,7 @@ export async function deleteProduct(sku) {
     if (index === -1) {
       throw new ApiError(404, 'Product not found')
     }
+    recordMockAudit('PRODUCT_DELETE', sku)
     mockProducts.splice(index, 1)
     return null
   }
@@ -238,6 +254,7 @@ export async function createPurchaseOrder(sku, quantity) {
       created_at: new Date().toISOString(),
     }
     mockPurchaseOrders.push(order)
+    recordMockAudit('ORDER_CREATE', String(order.id))
     return { ...order }
   }
 
@@ -268,6 +285,10 @@ export async function transitionPurchaseOrder(id, action) {
       }
       order.status = action === 'approve' ? 'DA_DUYET' : 'TU_CHOI'
       order.approved_by = localStorage.getItem('authUsername') || 'manager1'
+      recordMockAudit(
+        action === 'approve' ? 'ORDER_APPROVE' : 'ORDER_REJECT',
+        String(order.id),
+      )
     } else {
       if (order.status !== 'DA_DUYET') {
         throw new ApiError(409, 'Order is not approved')
@@ -278,12 +299,45 @@ export async function transitionPurchaseOrder(id, action) {
       }
       product.stock += order.quantity
       order.status = 'DA_NHAP'
+      recordMockAudit('ORDER_RECEIVE', String(order.id))
     }
     return { ...order }
   }
 
   return request(`/purchase-orders/${id}/${action}`, {
     method: 'POST',
+    headers: authHeaders(),
+  })
+}
+
+export async function getAlerts() {
+  const useMock = import.meta.env.VITE_USE_MOCK_API !== 'false'
+  if (useMock) {
+    return mockProducts
+      .filter((product) => product.stock <= product.min_stock)
+      .map(({ sku, name, stock, min_stock }) => ({
+        sku,
+        name,
+        stock,
+        min_stock,
+      }))
+  }
+
+  return request('/alerts', {
+    headers: authHeaders(),
+  })
+}
+
+export async function getAuditLogs() {
+  const useMock = import.meta.env.VITE_USE_MOCK_API !== 'false'
+  if (useMock) {
+    if (localStorage.getItem('authRole') !== 'QUAN_LY') {
+      throw new ApiError(403, 'Only manager can view audit logs')
+    }
+    return mockAuditLogs.map((entry) => ({ ...entry }))
+  }
+
+  return request('/audit-logs', {
     headers: authHeaders(),
   })
 }
