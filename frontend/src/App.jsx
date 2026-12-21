@@ -16,6 +16,7 @@ function App() {
   function logout() {
     localStorage.removeItem('authToken')
     localStorage.removeItem('authRole')
+    localStorage.removeItem('authUsername')
     navigate('/login')
   }
 

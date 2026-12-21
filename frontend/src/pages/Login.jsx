@@ -18,10 +18,12 @@ export default function Login() {
       const result = await login(username, password)
       localStorage.setItem('authToken', result.token)
       localStorage.setItem('authRole', result.role)
+      localStorage.setItem('authUsername', username)
       navigate('/products')
     } catch (exception) {
       localStorage.removeItem('authToken')
       localStorage.removeItem('authRole')
+      localStorage.removeItem('authUsername')
       if (exception instanceof ApiError && exception.status === 423) {
         setError('Account locked')
       } else if (exception instanceof ApiError && exception.status === 401) {
