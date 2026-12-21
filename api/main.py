@@ -293,9 +293,9 @@ app.add_middleware(
 )
 
 try:
-    from api.routers import alerts, audit, auth, orders, products, sales, stock
+    from api.routers import alerts, audit, auth, forecasts, orders, products, sales, stock
 except ImportError:  # running with /app as working directory
-    from routers import alerts, audit, auth, orders, products, sales, stock
+    from routers import alerts, audit, auth, forecasts, orders, products, sales, stock
 
 app.include_router(auth.router)
 app.include_router(products.router)
@@ -304,3 +304,4 @@ app.include_router(orders.router)
 app.include_router(alerts.router)
 app.include_router(audit.router)
 app.include_router(sales.router)
+app.include_router(forecasts.router)
