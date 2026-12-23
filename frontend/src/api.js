@@ -348,7 +348,7 @@ function authHeaders() {
 }
 
 export async function uploadSalesCsv(file) {
-  const useMock = import.meta.env.VITE_USE_MOCK_API !== 'false'
+  const useMock = import.meta.env.VITE_USE_MOCK_API === 'true'
   if (useMock) {
     if (!file || !file.name.toLowerCase().endsWith('.csv')) {
       throw new ApiError(422, 'File must be a .csv')
@@ -390,7 +390,7 @@ export async function uploadSalesCsv(file) {
 }
 
 export async function createForecast(sku) {
-  const useMock = import.meta.env.VITE_USE_MOCK_API !== 'false'
+  const useMock = import.meta.env.VITE_USE_MOCK_API === 'true'
   if (useMock) {
     if (!mockProducts.some((product) => product.sku === sku)) {
       throw new ApiError(404, 'Product not found')
@@ -406,7 +406,7 @@ export async function createForecast(sku) {
 }
 
 export async function getForecast(jobId) {
-  const useMock = import.meta.env.VITE_USE_MOCK_API !== 'false'
+  const useMock = import.meta.env.VITE_USE_MOCK_API === 'true'
   if (useMock) {
     const sku = jobId.replace(/^mock-job-/, '') || 'SKU-001'
     return {

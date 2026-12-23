@@ -8,7 +8,7 @@ on:
 
 jobs:
   unit-tests:
-    name: Unit Tests & Coverage
+    name: Unit Tests & Coverage (>= 90%)
     runs-on: ubuntu-latest
 
     steps:
@@ -29,7 +29,7 @@ jobs:
         run: make install
 
       - name: Run unit tests with branch coverage
-        run: make test
+        run: make coverage-check
 
       - name: Upload coverage report
         if: always()
@@ -78,3 +78,46 @@ jobs:
 
       - name: Validate docker-compose.yml
         run: docker compose config --quiet
+
+  e2e-tests:
+    name: E2E Playwright
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Start backend
+        run: |
+          cp .env.example .env
+          docker compose up -d --build
+          timeout 120 bash -c 'until curl -sf http://localhost:8000/health; do sleep 3; done'
+
+      - name: Start frontend
+        working-directory: frontend
+        run: |
+          npm ci
+          nohup npm run dev -- --port 5173 --strictPort > vite.log 2>&1 &
+          timeout 60 bash -c 'until curl -sf http://localhost:5173; do sleep 2; done'
+
+      - name: Run Playwright tests
+        run: |
+          pip install -r requirements-e2e.txt
+          python -m playwright install --with-deps chromium
+          python -m pytest tests/e2e -v
+
+      - name: Show service logs on failure
+        if: failure()
+        run: docker compose logs --tail=100
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-screenshots
+          path: docs/test-evidence/e2e/
