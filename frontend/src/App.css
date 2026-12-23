@@ -1534,6 +1534,7 @@ td {
   .forecast-metrics-grid {
     grid-template-columns: 1fr;
   }
+}
 
 .order-create-panel {
   margin-bottom: 20px;
