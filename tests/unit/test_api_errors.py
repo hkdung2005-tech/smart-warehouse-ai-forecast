@@ -50,6 +50,27 @@ def test_database_down_returns_503(method, path, kwargs):
     assert response.status_code == 503
 
 
+def test_malformed_login_json_returns_400():
+    response = client.post(
+        "/auth/login",
+        content="abc",
+        headers={"Content-Type": "application/json"},
+    )
+    assert response.status_code == 400
+    assert response.json() == {"detail": "Invalid JSON"}
+
+
+def test_login_missing_fields_remains_422():
+    response = client.post("/auth/login", json={"username": "manager1"})
+    assert response.status_code == 422
+
+
+@pytest.mark.parametrize("method", ["put", "delete"])
+def test_audit_logs_are_read_only(method):
+    response = getattr(client, method)("/audit-logs/1", headers=AUTH)
+    assert response.status_code == 405
+
+
 @pytest.mark.parametrize("method,path,kwargs,expected", [
     ("get", "/products/A", {}, 404),
     ("put", "/products/A", {"json": UPDATE}, 404),

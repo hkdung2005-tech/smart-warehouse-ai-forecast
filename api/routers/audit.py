@@ -61,3 +61,16 @@ async def list_audit_logs(
         )
 
     return [_serialize_audit_log(row) for row in rows]
+
+
+@router.api_route(
+    "/{audit_log_id}",
+    methods=["PUT", "DELETE"],
+    include_in_schema=False,
+    dependencies=[Depends(require_roles("QUAN_LY"))],
+)
+async def reject_audit_log_mutation(audit_log_id: str):
+    raise HTTPException(
+        status_code=status.HTTP_405_METHOD_NOT_ALLOWED,
+        detail="Audit logs are read-only",
+    )

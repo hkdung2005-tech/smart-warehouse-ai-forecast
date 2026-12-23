@@ -2,7 +2,9 @@
 
 The frontend uses the real API at `http://localhost:8000` by default. Set
 `VITE_API_BASE_URL` in a local Vite env file to use another API URL. Mock
-responses are opt-in with `VITE_USE_MOCK_API=true`.
+responses for non-Forecast screens are opt-in with `VITE_USE_MOCK_API=true`.
+Forecast upload, job creation, job polling, and its product list always use the
+configured real API so the UI never displays fabricated forecast results.
 
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
