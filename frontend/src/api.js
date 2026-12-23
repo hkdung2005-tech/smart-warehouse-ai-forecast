@@ -60,7 +60,7 @@ async function request(path, options = {}) {
 }
 
 export async function login(username, password) {
-  const useMock = import.meta.env.VITE_USE_MOCK_API !== 'false'
+  const useMock = import.meta.env.VITE_USE_MOCK_API === 'true'
 
   if (useMock) {
     if (username === 'manager1' && password) {
@@ -91,7 +91,7 @@ export async function login(username, password) {
 }
 
 export async function getProducts(query = '') {
-  const useMock = import.meta.env.VITE_USE_MOCK_API !== 'false'
+  const useMock = import.meta.env.VITE_USE_MOCK_API === 'true'
   if (useMock) {
     const normalized = query.trim().toLowerCase()
     return normalized
@@ -108,7 +108,7 @@ export async function getProducts(query = '') {
 }
 
 export async function createProduct(product) {
-  const useMock = import.meta.env.VITE_USE_MOCK_API !== 'false'
+  const useMock = import.meta.env.VITE_USE_MOCK_API === 'true'
   if (useMock) {
     if (mockProducts.some((existing) => existing.sku === product.sku)) {
       throw new ApiError(409, 'SKU already exists')
@@ -142,7 +142,7 @@ export async function createProduct(product) {
 }
 
 export async function updateProduct(sku, product) {
-  const useMock = import.meta.env.VITE_USE_MOCK_API !== 'false'
+  const useMock = import.meta.env.VITE_USE_MOCK_API === 'true'
   if (useMock) {
     const index = mockProducts.findIndex((existing) => existing.sku === sku)
     if (index === -1) {
@@ -172,7 +172,7 @@ export async function updateProduct(sku, product) {
 }
 
 export async function stockMovement(type, sku, quantity) {
-  const useMock = import.meta.env.VITE_USE_MOCK_API !== 'false'
+  const useMock = import.meta.env.VITE_USE_MOCK_API === 'true'
   if (useMock) {
     if (!Number.isInteger(quantity) || quantity <= 0) {
       throw new ApiError(422, 'Quantity must be greater than 0')
@@ -198,7 +198,7 @@ export async function stockMovement(type, sku, quantity) {
 }
 
 export async function deleteProduct(sku) {
-  const useMock = import.meta.env.VITE_USE_MOCK_API !== 'false'
+  const useMock = import.meta.env.VITE_USE_MOCK_API === 'true'
   if (useMock) {
     const index = mockProducts.findIndex((product) => product.sku === sku)
     if (index === -1) {
@@ -216,7 +216,7 @@ export async function deleteProduct(sku) {
 }
 
 export async function getPurchaseOrders(status = '') {
-  const useMock = import.meta.env.VITE_USE_MOCK_API !== 'false'
+  const useMock = import.meta.env.VITE_USE_MOCK_API === 'true'
   if (useMock) {
     return mockPurchaseOrders
       .filter((order) => !status || order.status === status)
@@ -231,7 +231,7 @@ export async function getPurchaseOrders(status = '') {
 }
 
 export async function createPurchaseOrder(sku, quantity) {
-  const useMock = import.meta.env.VITE_USE_MOCK_API !== 'false'
+  const useMock = import.meta.env.VITE_USE_MOCK_API === 'true'
   if (useMock) {
     if (!Number.isInteger(quantity) || quantity <= 0) {
       throw new ApiError(422, 'Invalid quantity')
@@ -270,7 +270,7 @@ export async function transitionPurchaseOrder(id, action) {
     throw new Error('Unsupported purchase order action')
   }
 
-  const useMock = import.meta.env.VITE_USE_MOCK_API !== 'false'
+  const useMock = import.meta.env.VITE_USE_MOCK_API === 'true'
   if (useMock) {
     const order = mockPurchaseOrders.find((item) => item.id === id)
     if (!order) {
@@ -311,7 +311,7 @@ export async function transitionPurchaseOrder(id, action) {
 }
 
 export async function getAlerts() {
-  const useMock = import.meta.env.VITE_USE_MOCK_API !== 'false'
+  const useMock = import.meta.env.VITE_USE_MOCK_API === 'true'
   if (useMock) {
     return mockProducts
       .filter((product) => product.stock <= product.min_stock)
@@ -329,7 +329,7 @@ export async function getAlerts() {
 }
 
 export async function getAuditLogs() {
-  const useMock = import.meta.env.VITE_USE_MOCK_API !== 'false'
+  const useMock = import.meta.env.VITE_USE_MOCK_API === 'true'
   if (useMock) {
     if (localStorage.getItem('authRole') !== 'QUAN_LY') {
       throw new ApiError(403, 'Only manager can view audit logs')
