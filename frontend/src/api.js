@@ -346,3 +346,83 @@ function authHeaders() {
   const token = localStorage.getItem('authToken')
   return token ? { Authorization: `Bearer ${token}` } : {}
 }
+
+export async function uploadSalesCsv(file) {
+  const useMock = import.meta.env.VITE_USE_MOCK_API !== 'false'
+  if (useMock) {
+    if (!file || !file.name.toLowerCase().endsWith('.csv')) {
+      throw new ApiError(422, 'File must be a .csv')
+    }
+    return { rows_imported: 120 }
+  }
+
+  const formData = new FormData()
+  formData.append('file', file)
+
+  const response = await fetch(`${API_BASE_URL}/sales/upload`, {
+    method: 'POST',
+    headers: authHeaders(),
+    body: formData,
+  })
+
+  const text = await response.text()
+  let data = null
+  if (text) {
+    try {
+      data = JSON.parse(text)
+    } catch {
+      throw new Error('API returned an invalid JSON response')
+    }
+  }
+
+  if (!response.ok) {
+    const error = new ApiError(
+      response.status,
+      data?.detail || `Request failed with status ${response.status}`,
+    )
+    if (Array.isArray(data?.rows)) {
+      error.rows = data.rows
+    }
+    throw error
+  }
+
+  return data
+}
+
+export async function createForecast(sku) {
+  const useMock = import.meta.env.VITE_USE_MOCK_API !== 'false'
+  if (useMock) {
+    if (!mockProducts.some((product) => product.sku === sku)) {
+      throw new ApiError(404, 'Product not found')
+    }
+    return { job_id: `mock-job-${sku}`, status: 'pending' }
+  }
+
+  return request('/forecasts', {
+    method: 'POST',
+    headers: authHeaders(),
+    body: JSON.stringify({ sku }),
+  })
+}
+
+export async function getForecast(jobId) {
+  const useMock = import.meta.env.VITE_USE_MOCK_API !== 'false'
+  if (useMock) {
+    const sku = jobId.replace(/^mock-job-/, '') || 'SKU-001'
+    return {
+      job_id: jobId,
+      status: 'completed',
+      result: {
+        sku,
+        forecast_qty: 24,
+        suggested_qty: 19,
+        explanation: 'Nhu cầu ổn định dựa trên 4 tuần gần nhất.',
+      },
+      error_message: null,
+    }
+  }
+
+  return request(`/forecasts/${encodeURIComponent(jobId)}`, {
+    headers: authHeaders(),
+  })
+}
