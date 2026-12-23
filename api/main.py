@@ -15,7 +15,10 @@ from datetime import datetime, timezone
 import asyncpg
 import aio_pika
 from fastapi import FastAPI, HTTPException, Request, status
+from fastapi.exception_handlers import request_validation_exception_handler
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, field_validator
 
 # ─────────────────────────────────────────────
@@ -105,6 +108,18 @@ app = FastAPI(
     version="0.1.0",
     lifespan=lifespan,
 )
+
+
+@app.exception_handler(RequestValidationError)
+async def handle_request_validation_error(request: Request, exc: RequestValidationError):
+    malformed_json = any(error.get("type") == "json_invalid" for error in exc.errors())
+    if request.url.path == "/auth/login" and malformed_json:
+        return JSONResponse(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            content={"detail": "Invalid JSON"},
+        )
+
+    return await request_validation_exception_handler(request, exc)
 
 
 # ─────────────────────────────────────────────

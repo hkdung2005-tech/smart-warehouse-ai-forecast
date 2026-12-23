@@ -96,7 +96,7 @@ export default function Forecast() {
     async function loadProducts() {
       setIsLoadingProducts(true)
       try {
-        const list = await getProducts()
+        const list = await getProducts('', { useMock: false })
         if (!isMounted) return
         const safeList = Array.isArray(list) ? list : []
         setProducts(safeList)

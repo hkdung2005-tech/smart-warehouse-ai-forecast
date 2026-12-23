@@ -43,3 +43,5 @@ Phải chạy `reset-test-data.sql` trước mỗi lần chạy lại vì các c
 1. **`TC-AUTH-06`**: `POST /auth/login` với body không phải JSON (`abc`) trả **`422`** (mặc định FastAPI) thay vì **`400`** như `api-contract-phase2.md` mục 1. *(Đã ghi nhận từ đợt chạy 18/12/2026).*
 2. **`TC-AUD-05a`**: `PUT /audit-logs/1` trả **`404`** thay vì **`405`** như `api-contract-phase2.md` mục 3.13 (chưa khai báo route `/audit-logs/{id}` nên FastAPI trả 404 thay vì 405).
 3. **`TC-AUD-05b`**: `DELETE /audit-logs/1` trả **`404`** thay vì **`405`** (cùng nguyên nhân với `TC-AUD-05a`).
+
+**Trạng thái xử lý:** API đã được chỉnh theo contract: JSON sai cú pháp tại `POST /auth/login` trả `400`; `PUT`/`DELETE /audit-logs/{id}` trả `405`. Các con số 173/176 ở trên là kết quả lịch sử; cần chạy lại Newman để cập nhật tổng kết.
