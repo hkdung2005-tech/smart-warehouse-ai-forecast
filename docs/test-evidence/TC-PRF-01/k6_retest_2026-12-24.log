@@ -1,0 +1,542 @@
+$ git rev-parse --short HEAD (exit=0)
+9a9c32b
+
+=== k6 1x (VUS=3, DURATION=60s) start=2026-12-24T02:13:24.609141+00:00 ===
+$ docker compose exec -T postgres psql -U warehouse -d warehouse_db -c "TRUNCATE TABLE job_logs, jobs;" (exit=0)
+TRUNCATE TABLE
+
+$ docker run --rm --network smart-warehouse-ai-forecast_default -v "d:\Project\smart-warehouse-ai-forecast\loadtest\k6:/scripts:ro" -v "d:\Project\smart-warehouse-ai-forecast\docs\test-evidence\TC-PRF-01:/evidence" -e BASE_URL=http://api:8000 -e MOCK_URL=http://gemini:9000 -e VUS=3 -e DURATION=60s -e K6_WEB_DASHBOARD=true -e K6_WEB_DASHBOARD_EXPORT=/evidence/report/k6_1x_report.html grafana/k6:latest run --summary-export=/evidence/k6_1x_summary.json /scripts/forecast_jobs.js (exit=0)
+/\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: /scripts/forecast_jobs.js
+ web dashboard: http://127.0.0.1:5665
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 3 max VUs, 1m30s max duration (incl. graceful stop):
+              * default: 3 looping VUs for 1m0s (gracefulStop: 30s)
+
+
+running (0m01.0s), 3/3 VUs, 8 complete and 0 interrupted iterations
+default   [   2% ] 3 VUs  0m01.0s/1m0s
+
+running (0m02.0s), 3/3 VUs, 16 complete and 0 interrupted iterations
+default   [   3% ] 3 VUs  0m02.0s/1m0s
+
+running (0m03.0s), 3/3 VUs, 26 complete and 0 interrupted iterations
+default   [   5% ] 3 VUs  0m03.0s/1m0s
+
+running (0m04.0s), 3/3 VUs, 34 complete and 0 interrupted iterations
+default   [   7% ] 3 VUs  0m04.0s/1m0s
+
+running (0m05.0s), 3/3 VUs, 42 complete and 0 interrupted iterations
+default   [   8% ] 3 VUs  0m05.0s/1m0s
+
+running (0m06.0s), 3/3 VUs, 52 complete and 0 interrupted iterations
+default   [  10% ] 3 VUs  0m06.0s/1m0s
+
+running (0m07.0s), 3/3 VUs, 58 complete and 0 interrupted iterations
+default   [  12% ] 3 VUs  0m07.0s/1m0s
+
+running (0m08.0s), 3/3 VUs, 68 complete and 0 interrupted iterations
+default   [  13% ] 3 VUs  0m08.0s/1m0s
+
+running (0m09.0s), 3/3 VUs, 76 complete and 0 interrupted iterations
+default   [  15% ] 3 VUs  0m09.0s/1m0s
+
+running (0m10.0s), 3/3 VUs, 85 complete and 0 interrupted iterations
+default   [  17% ] 3 VUs  0m10.0s/1m0s
+
+running (0m11.0s), 3/3 VUs, 97 complete and 0 interrupted iterations
+default   [  18% ] 3 VUs  0m11.0s/1m0s
+
+running (0m12.0s), 3/3 VUs, 107 complete and 0 interrupted iterations
+default   [  20% ] 3 VUs  0m12.0s/1m0s
+
+running (0m13.0s), 3/3 VUs, 117 complete and 0 interrupted iterations
+default   [  22% ] 3 VUs  0m13.0s/1m0s
+
+running (0m14.0s), 3/3 VUs, 125 complete and 0 interrupted iterations
+default   [  23% ] 3 VUs  0m14.0s/1m0s
+
+running (0m15.0s), 3/3 VUs, 133 complete and 0 interrupted iterations
+default   [  25% ] 3 VUs  0m15.0s/1m0s
+
+running (0m16.0s), 3/3 VUs, 141 complete and 0 interrupted iterations
+default   [  27% ] 3 VUs  0m16.0s/1m0s
+
+running (0m17.0s), 3/3 VUs, 151 complete and 0 interrupted iterations
+default   [  28% ] 3 VUs  0m17.0s/1m0s
+
+running (0m18.0s), 3/3 VUs, 162 complete and 0 interrupted iterations
+default   [  30% ] 3 VUs  0m18.0s/1m0s
+
+running (0m19.0s), 3/3 VUs, 171 complete and 0 interrupted iterations
+default   [  32% ] 3 VUs  0m19.0s/1m0s
+
+running (0m20.0s), 3/3 VUs, 180 complete and 0 interrupted iterations
+default   [  33% ] 3 VUs  0m20.0s/1m0s
+
+running (0m21.0s), 3/3 VUs, 189 complete and 0 interrupted iterations
+default   [  35% ] 3 VUs  0m21.0s/1m0s
+
+running (0m22.0s), 3/3 VUs, 198 complete and 0 interrupted iterations
+default   [  37% ] 3 VUs  0m22.0s/1m0s
+
+running (0m23.0s), 3/3 VUs, 207 complete and 0 interrupted iterations
+default   [  38% ] 3 VUs  0m23.0s/1m0s
+
+running (0m24.0s), 3/3 VUs, 217 complete and 0 interrupted iterations
+default   [  40% ] 3 VUs  0m24.0s/1m0s
+
+running (0m25.0s), 3/3 VUs, 227 complete and 0 interrupted iterations
+default   [  42% ] 3 VUs  0m25.0s/1m0s
+
+running (0m26.0s), 3/3 VUs, 235 complete and 0 interrupted iterations
+default   [  43% ] 3 VUs  0m26.0s/1m0s
+
+running (0m27.0s), 3/3 VUs, 244 complete and 0 interrupted iterations
+default   [  45% ] 3 VUs  0m27.0s/1m0s
+
+running (0m28.0s), 3/3 VUs, 254 complete and 0 interrupted iterations
+default   [  47% ] 3 VUs  0m28.0s/1m0s
+
+running (0m29.0s), 3/3 VUs, 264 complete and 0 interrupted iterations
+default   [  48% ] 3 VUs  0m29.0s/1m0s
+
+running (0m30.0s), 3/3 VUs, 274 complete and 0 interrupted iterations
+default   [  50% ] 3 VUs  0m30.0s/1m0s
+
+running (0m31.0s), 3/3 VUs, 284 complete and 0 interrupted iterations
+default   [  52% ] 3 VUs  0m31.0s/1m0s
+
+running (0m32.0s), 3/3 VUs, 294 complete and 0 interrupted iterations
+default   [  53% ] 3 VUs  0m32.0s/1m0s
+
+running (0m33.0s), 3/3 VUs, 302 complete and 0 interrupted iterations
+default   [  55% ] 3 VUs  0m33.0s/1m0s
+
+running (0m34.0s), 3/3 VUs, 313 complete and 0 interrupted iterations
+default   [  57% ] 3 VUs  0m34.0s/1m0s
+
+running (0m35.0s), 3/3 VUs, 322 complete and 0 interrupted iterations
+default   [  58% ] 3 VUs  0m35.0s/1m0s
+
+running (0m36.0s), 3/3 VUs, 332 complete and 0 interrupted iterations
+default   [  60% ] 3 VUs  0m36.0s/1m0s
+
+running (0m37.0s), 3/3 VUs, 343 complete and 0 interrupted iterations
+default   [  62% ] 3 VUs  0m37.0s/1m0s
+
+running (0m38.0s), 3/3 VUs, 355 complete and 0 interrupted iterations
+default   [  63% ] 3 VUs  0m38.0s/1m0s
+
+running (0m39.0s), 3/3 VUs, 364 complete and 0 interrupted iterations
+default   [  65% ] 3 VUs  0m39.0s/1m0s
+
+running (0m40.0s), 3/3 VUs, 374 complete and 0 interrupted iterations
+default   [  67% ] 3 VUs  0m40.0s/1m0s
+
+running (0m41.0s), 3/3 VUs, 382 complete and 0 interrupted iterations
+default   [  68% ] 3 VUs  0m41.0s/1m0s
+
+running (0m42.0s), 3/3 VUs, 392 complete and 0 interrupted iterations
+default   [  70% ] 3 VUs  0m42.0s/1m0s
+
+running (0m43.0s), 3/3 VUs, 402 complete and 0 interrupted iterations
+default   [  72% ] 3 VUs  0m43.0s/1m0s
+
+running (0m44.0s), 3/3 VUs, 413 complete and 0 interrupted iterations
+default   [  73% ] 3 VUs  0m44.0s/1m0s
+
+running (0m45.0s), 3/3 VUs, 424 complete and 0 interrupted iterations
+default   [  75% ] 3 VUs  0m45.0s/1m0s
+
+running (0m46.0s), 3/3 VUs, 434 complete and 0 interrupted iterations
+default   [  77% ] 3 VUs  0m46.0s/1m0s
+
+running (0m47.0s), 3/3 VUs, 442 complete and 0 interrupted iterations
+default   [  78% ] 3 VUs  0m47.0s/1m0s
+
+running (0m48.0s), 3/3 VUs, 451 complete and 0 interrupted iterations
+default   [  80% ] 3 VUs  0m48.0s/1m0s
+
+running (0m49.0s), 3/3 VUs, 459 complete and 0 interrupted iterations
+default   [  82% ] 3 VUs  0m49.0s/1m0s
+
+running (0m50.0s), 3/3 VUs, 468 complete and 0 interrupted iterations
+default   [  83% ] 3 VUs  0m50.0s/1m0s
+
+running (0m51.0s), 3/3 VUs, 480 complete and 0 interrupted iterations
+default   [  85% ] 3 VUs  0m51.0s/1m0s
+
+running (0m52.0s), 3/3 VUs, 488 complete and 0 interrupted iterations
+default   [  87% ] 3 VUs  0m52.0s/1m0s
+
+running (0m53.0s), 3/3 VUs, 499 complete and 0 interrupted iterations
+default   [  88% ] 3 VUs  0m53.0s/1m0s
+
+running (0m54.0s), 3/3 VUs, 509 complete and 0 interrupted iterations
+default   [  90% ] 3 VUs  0m54.0s/1m0s
+
+running (0m55.0s), 3/3 VUs, 517 complete and 0 interrupted iterations
+default   [  92% ] 3 VUs  0m55.0s/1m0s
+
+running (0m56.0s), 3/3 VUs, 526 complete and 0 interrupted iterations
+default   [  93% ] 3 VUs  0m56.0s/1m0s
+
+running (0m57.0s), 3/3 VUs, 535 complete and 0 interrupted iterations
+default   [  95% ] 3 VUs  0m57.0s/1m0s
+
+running (0m58.0s), 3/3 VUs, 545 complete and 0 interrupted iterations
+default   [  97% ] 3 VUs  0m58.0s/1m0s
+
+running (0m59.0s), 3/3 VUs, 555 complete and 0 interrupted iterations
+default   [  98% ] 3 VUs  0m59.0s/1m0s
+
+running (1m00.0s), 3/3 VUs, 565 complete and 0 interrupted iterations
+default   [ 100% ] 3 VUs  1m00.0s/1m0s
+
+
+  █ THRESHOLDS 
+
+    http_req_duration
+    ✓ 'p(95)<1000' p(95)=12.72ms
+
+    status_5xx_rate
+    ✓ 'rate==0' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 1136    18.890179/s
+    checks_succeeded...: 100.00% 1136 out of 1136
+    checks_failed......: 0.00%   0 out of 1136
+
+    ✓ status is 202
+    ✓ body has job_id
+
+    CUSTOM
+    status_202_count...............: 568    9.445089/s
+    status_5xx_rate................: 0.00%  0 out of 568
+
+    HTTP
+    http_req_duration..............: avg=11.03ms  min=1.4ms    med=10.85ms  p(90)=12.16ms p(95)=12.72ms  p(99)=16.14ms  max=40.37ms 
+      { expected_response:true }...: avg=11.03ms  min=1.4ms    med=10.85ms  p(90)=12.16ms p(95)=12.72ms  p(99)=16.14ms  max=40.37ms 
+    http_req_failed................: 0.00%  0 out of 569
+    http_reqs......................: 569    9.461718/s
+
+    EXECUTION
+    iteration_duration.............: avg=317.49ms min=112.63ms med=321.57ms p(90)=474.2ms p(95)=493.27ms p(99)=508.63ms max=512.59ms
+    iterations.....................: 568    9.445089/s
+    vus............................: 3      min=3        max=3
+    vus_max........................: 3      min=3        max=3
+
+    NETWORK
+    data_received..................: 146 kB 2.4 kB/s
+    data_sent......................: 134 kB 2.2 kB/s
+
+
+
+
+running (1m00.1s), 0/3 VUs, 568 complete and 0 interrupted iterations
+default ✓ [ 100% ] 3 VUs  1m0s
+time="2026-12-24T02:13:25Z" level=info msg="Reset Mock Gemini stats successfully before k6 run." source=console
+
+Queues drained=True
+$ docker compose exec -T rabbitmq rabbitmqctl list_queues name messages messages_ready messages_unacknowledged (exit=0)
+Timeout: 60.0 seconds ...
+Listing queues for vhost / ...
+name	messages	messages_ready	messages_unacknowledged
+jobs.retry.1s	0	0	0
+jobs.retry.4s	0	0	0
+jobs	0	0	0
+jobs.retry.2s	0	0	0
+jobs.dlq	0	0	0
+
+$ docker compose exec -T postgres psql -U warehouse -d warehouse_db -c "SELECT status, COUNT(*) FROM jobs GROUP BY status ORDER BY status;" (exit=0)
+status   | count 
+-----------+-------
+ completed |   568
+(1 row)
+
+$ GET /admin/stats
+{"total_requests": 568, "distinct_payloads": 568, "max_calls_per_payload": 1, "global_mode": "success"}
+
+$ API log errors/warnings since 2026-12-24T02:13:25Z (count=0)
+(none)
+
+=== k6 10x (VUS=30, DURATION=60s) start=2026-12-24T02:14:30.220043+00:00 ===
+$ docker compose exec -T postgres psql -U warehouse -d warehouse_db -c "TRUNCATE TABLE job_logs, jobs;" (exit=0)
+TRUNCATE TABLE
+
+$ docker run --rm --network smart-warehouse-ai-forecast_default -v "d:\Project\smart-warehouse-ai-forecast\loadtest\k6:/scripts:ro" -v "d:\Project\smart-warehouse-ai-forecast\docs\test-evidence\TC-PRF-01:/evidence" -e BASE_URL=http://api:8000 -e MOCK_URL=http://gemini:9000 -e VUS=30 -e DURATION=60s -e K6_WEB_DASHBOARD=true -e K6_WEB_DASHBOARD_EXPORT=/evidence/report/index.html grafana/k6:latest run --out csv=/evidence/results.csv --summary-export=/evidence/k6_10x_summary.json /scripts/forecast_jobs.js (exit=0)
+/\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: /scripts/forecast_jobs.js
+ web dashboard: http://127.0.0.1:5665
+        output: csv (/evidence/results.csv)
+
+     scenarios: (100.00%) 1 scenario, 30 max VUs, 1m30s max duration (incl. graceful stop):
+              * default: 30 looping VUs for 1m0s (gracefulStop: 30s)
+
+
+running (0m01.0s), 30/30 VUs, 76 complete and 0 interrupted iterations
+default   [   2% ] 30 VUs  0m01.0s/1m0s
+
+running (0m02.0s), 30/30 VUs, 166 complete and 0 interrupted iterations
+default   [   3% ] 30 VUs  0m02.0s/1m0s
+
+running (0m03.0s), 30/30 VUs, 269 complete and 0 interrupted iterations
+default   [   5% ] 30 VUs  0m03.0s/1m0s
+
+running (0m04.0s), 30/30 VUs, 353 complete and 0 interrupted iterations
+default   [   7% ] 30 VUs  0m04.0s/1m0s
+
+running (0m05.0s), 30/30 VUs, 453 complete and 0 interrupted iterations
+default   [   8% ] 30 VUs  0m05.0s/1m0s
+
+running (0m06.0s), 30/30 VUs, 553 complete and 0 interrupted iterations
+default   [  10% ] 30 VUs  0m06.0s/1m0s
+
+running (0m07.0s), 30/30 VUs, 650 complete and 0 interrupted iterations
+default   [  12% ] 30 VUs  0m07.0s/1m0s
+
+running (0m08.0s), 30/30 VUs, 750 complete and 0 interrupted iterations
+default   [  13% ] 30 VUs  0m08.0s/1m0s
+
+running (0m09.0s), 30/30 VUs, 846 complete and 0 interrupted iterations
+default   [  15% ] 30 VUs  0m09.0s/1m0s
+
+running (0m10.0s), 30/30 VUs, 943 complete and 0 interrupted iterations
+default   [  17% ] 30 VUs  0m10.0s/1m0s
+
+running (0m11.0s), 30/30 VUs, 1043 complete and 0 interrupted iterations
+default   [  18% ] 30 VUs  0m11.0s/1m0s
+
+running (0m12.0s), 30/30 VUs, 1138 complete and 0 interrupted iterations
+default   [  20% ] 30 VUs  0m12.0s/1m0s
+
+running (0m13.0s), 30/30 VUs, 1232 complete and 0 interrupted iterations
+default   [  22% ] 30 VUs  0m13.0s/1m0s
+
+running (0m14.0s), 30/30 VUs, 1334 complete and 0 interrupted iterations
+default   [  23% ] 30 VUs  0m14.0s/1m0s
+
+running (0m15.0s), 30/30 VUs, 1432 complete and 0 interrupted iterations
+default   [  25% ] 30 VUs  0m15.0s/1m0s
+
+running (0m16.0s), 30/30 VUs, 1526 complete and 0 interrupted iterations
+default   [  27% ] 30 VUs  0m16.0s/1m0s
+
+running (0m17.0s), 30/30 VUs, 1621 complete and 0 interrupted iterations
+default   [  28% ] 30 VUs  0m17.0s/1m0s
+
+running (0m18.0s), 30/30 VUs, 1719 complete and 0 interrupted iterations
+default   [  30% ] 30 VUs  0m18.0s/1m0s
+
+running (0m19.0s), 30/30 VUs, 1808 complete and 0 interrupted iterations
+default   [  32% ] 30 VUs  0m19.0s/1m0s
+
+running (0m20.0s), 30/30 VUs, 1908 complete and 0 interrupted iterations
+default   [  33% ] 30 VUs  0m20.0s/1m0s
+
+running (0m21.0s), 30/30 VUs, 2004 complete and 0 interrupted iterations
+default   [  35% ] 30 VUs  0m21.0s/1m0s
+
+running (0m22.0s), 30/30 VUs, 2102 complete and 0 interrupted iterations
+default   [  37% ] 30 VUs  0m22.0s/1m0s
+
+running (0m23.0s), 30/30 VUs, 2198 complete and 0 interrupted iterations
+default   [  38% ] 30 VUs  0m23.0s/1m0s
+
+running (0m24.0s), 30/30 VUs, 2294 complete and 0 interrupted iterations
+default   [  40% ] 30 VUs  0m24.0s/1m0s
+
+running (0m25.0s), 30/30 VUs, 2395 complete and 0 interrupted iterations
+default   [  42% ] 30 VUs  0m25.0s/1m0s
+
+running (0m26.0s), 30/30 VUs, 2496 complete and 0 interrupted iterations
+default   [  43% ] 30 VUs  0m26.0s/1m0s
+
+running (0m27.0s), 30/30 VUs, 2591 complete and 0 interrupted iterations
+default   [  45% ] 30 VUs  0m27.0s/1m0s
+
+running (0m28.0s), 30/30 VUs, 2682 complete and 0 interrupted iterations
+default   [  47% ] 30 VUs  0m28.0s/1m0s
+
+running (0m29.0s), 30/30 VUs, 2773 complete and 0 interrupted iterations
+default   [  48% ] 30 VUs  0m29.0s/1m0s
+
+running (0m30.0s), 30/30 VUs, 2870 complete and 0 interrupted iterations
+default   [  50% ] 30 VUs  0m30.0s/1m0s
+
+running (0m31.0s), 30/30 VUs, 2968 complete and 0 interrupted iterations
+default   [  52% ] 30 VUs  0m31.0s/1m0s
+
+running (0m32.0s), 30/30 VUs, 3071 complete and 0 interrupted iterations
+default   [  53% ] 30 VUs  0m32.0s/1m0s
+
+running (0m33.0s), 30/30 VUs, 3167 complete and 0 interrupted iterations
+default   [  55% ] 30 VUs  0m33.0s/1m0s
+
+running (0m34.0s), 30/30 VUs, 3256 complete and 0 interrupted iterations
+default   [  57% ] 30 VUs  0m34.0s/1m0s
+
+running (0m35.0s), 30/30 VUs, 3356 complete and 0 interrupted iterations
+default   [  58% ] 30 VUs  0m35.0s/1m0s
+
+running (0m36.0s), 30/30 VUs, 3455 complete and 0 interrupted iterations
+default   [  60% ] 30 VUs  0m36.0s/1m0s
+
+running (0m37.0s), 30/30 VUs, 3549 complete and 0 interrupted iterations
+default   [  62% ] 30 VUs  0m37.0s/1m0s
+
+running (0m38.0s), 30/30 VUs, 3651 complete and 0 interrupted iterations
+default   [  63% ] 30 VUs  0m38.0s/1m0s
+
+running (0m39.0s), 30/30 VUs, 3745 complete and 0 interrupted iterations
+default   [  65% ] 30 VUs  0m39.0s/1m0s
+
+running (0m40.0s), 30/30 VUs, 3844 complete and 0 interrupted iterations
+default   [  67% ] 30 VUs  0m40.0s/1m0s
+
+running (0m41.0s), 30/30 VUs, 3934 complete and 0 interrupted iterations
+default   [  68% ] 30 VUs  0m41.0s/1m0s
+
+running (0m42.0s), 30/30 VUs, 4029 complete and 0 interrupted iterations
+default   [  70% ] 30 VUs  0m42.0s/1m0s
+
+running (0m43.0s), 30/30 VUs, 4127 complete and 0 interrupted iterations
+default   [  72% ] 30 VUs  0m43.0s/1m0s
+
+running (0m44.0s), 30/30 VUs, 4223 complete and 0 interrupted iterations
+default   [  73% ] 30 VUs  0m44.0s/1m0s
+
+running (0m45.0s), 30/30 VUs, 4310 complete and 0 interrupted iterations
+default   [  75% ] 30 VUs  0m45.0s/1m0s
+
+running (0m46.0s), 30/30 VUs, 4413 complete and 0 interrupted iterations
+default   [  77% ] 30 VUs  0m46.0s/1m0s
+
+running (0m47.0s), 30/30 VUs, 4513 complete and 0 interrupted iterations
+default   [  78% ] 30 VUs  0m47.0s/1m0s
+
+running (0m48.0s), 30/30 VUs, 4610 complete and 0 interrupted iterations
+default   [  80% ] 30 VUs  0m48.0s/1m0s
+
+running (0m49.0s), 30/30 VUs, 4702 complete and 0 interrupted iterations
+default   [  82% ] 30 VUs  0m49.0s/1m0s
+
+running (0m50.0s), 30/30 VUs, 4795 complete and 0 interrupted iterations
+default   [  83% ] 30 VUs  0m50.0s/1m0s
+
+running (0m51.0s), 30/30 VUs, 4895 complete and 0 interrupted iterations
+default   [  85% ] 30 VUs  0m51.0s/1m0s
+
+running (0m52.0s), 30/30 VUs, 4989 complete and 0 interrupted iterations
+default   [  87% ] 30 VUs  0m52.0s/1m0s
+
+running (0m53.0s), 30/30 VUs, 5088 complete and 0 interrupted iterations
+default   [  88% ] 30 VUs  0m53.0s/1m0s
+
+running (0m54.0s), 30/30 VUs, 5156 complete and 0 interrupted iterations
+default   [  90% ] 30 VUs  0m54.0s/1m0s
+
+running (0m55.0s), 30/30 VUs, 5212 complete and 0 interrupted iterations
+default   [  92% ] 30 VUs  0m55.0s/1m0s
+
+running (0m56.0s), 30/30 VUs, 5276 complete and 0 interrupted iterations
+default   [  93% ] 30 VUs  0m56.0s/1m0s
+
+running (0m57.0s), 30/30 VUs, 5343 complete and 0 interrupted iterations
+default   [  95% ] 30 VUs  0m57.0s/1m0s
+
+running (0m58.0s), 30/30 VUs, 5422 complete and 0 interrupted iterations
+default   [  97% ] 30 VUs  0m58.0s/1m0s
+
+running (0m59.0s), 30/30 VUs, 5523 complete and 0 interrupted iterations
+default   [  98% ] 30 VUs  0m59.0s/1m0s
+
+running (1m00.0s), 30/30 VUs, 5624 complete and 0 interrupted iterations
+default   [ 100% ] 30 VUs  1m00.0s/1m0s
+
+
+  █ THRESHOLDS 
+
+    http_req_duration
+    ✓ 'p(95)<1000' p(95)=66.95ms
+
+    status_5xx_rate
+    ✓ 'rate==0' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 11310   186.997523/s
+    checks_succeeded...: 100.00% 11310 out of 11310
+    checks_failed......: 0.00%   0 out of 11310
+
+    ✓ status is 202
+    ✓ body has job_id
+
+    CUSTOM
+    status_202_count...............: 5655   93.498762/s
+    status_5xx_rate................: 0.00%  0 out of 5655
+
+    HTTP
+    http_req_duration..............: avg=19.41ms  min=1.01ms   med=9.98ms   p(90)=13.97ms  p(95)=66.95ms  p(99)=220.11ms max=740.29ms
+      { expected_response:true }...: avg=19.41ms  min=1.01ms   med=9.98ms   p(90)=13.97ms  p(95)=66.95ms  p(99)=220.11ms max=740.29ms
+    http_req_failed................: 0.00%  0 out of 5656
+    http_reqs......................: 5656   93.515295/s
+
+    EXECUTION
+    iteration_duration.............: avg=319.46ms min=108.78ms med=319.69ms p(90)=478.81ms p(95)=498.65ms p(99)=590.43ms max=1.09s   
+    iterations.....................: 5655   93.498762/s
+    vus............................: 30     min=30        max=30
+    vus_max........................: 30     min=30        max=30
+
+    NETWORK
+    data_received..................: 1.5 MB 24 kB/s
+    data_sent......................: 1.3 MB 22 kB/s
+
+
+
+
+running (1m00.5s), 00/30 VUs, 5655 complete and 0 interrupted iterations
+default ✓ [ 100% ] 30 VUs  1m0s
+time="2026-12-24T02:14:31Z" level=info msg="Reset Mock Gemini stats successfully before k6 run." source=console
+
+Queues drained=True
+$ docker compose exec -T rabbitmq rabbitmqctl list_queues name messages messages_ready messages_unacknowledged (exit=0)
+Timeout: 60.0 seconds ...
+Listing queues for vhost / ...
+name	messages	messages_ready	messages_unacknowledged
+jobs.retry.1s	0	0	0
+jobs.retry.4s	0	0	0
+jobs	0	0	0
+jobs.retry.2s	0	0	0
+jobs.dlq	0	0	0
+
+$ docker compose exec -T postgres psql -U warehouse -d warehouse_db -c "SELECT status, COUNT(*) FROM jobs GROUP BY status ORDER BY status;" (exit=0)
+status   | count 
+-----------+-------
+ completed |  5655
+(1 row)
+
+$ GET /admin/stats
+{"total_requests": 5655, "distinct_payloads": 5655, "max_calls_per_payload": 1, "global_mode": "success"}
+
+$ API log errors/warnings since 2026-12-24T02:14:31Z (count=0)
+(none)
